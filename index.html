@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumière | Timeless Jewelry Collections</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        .heading-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .jewelry-item {
+            transition: all 0.3s ease;
+        }
+        .jewelry-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .gold-accent {
+            position: relative;
+        }
+        .gold-accent:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #D4AF37;
+        }
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            overflow: auto;
+        }
+        .lightbox-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+            animation: zoom 0.6s;
+        }
+        @keyframes zoom {
+            from {transform: scale(0.1)}
+            to {transform: scale(1)}
+        }
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .close:hover {
+            color: #D4AF37;
+            cursor: pointer;
+        }
+        .fade-in {
+            animation: fadeIn 1.5s;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-amber-50 text-gray-800">
+<!-- Navigation -->
+<nav class="fixed w-full z-50 bg-white bg-opacity-90 backdrop-blur-md shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-20 items-center">
+            <div class="flex-shrink-0 flex items-center">
+                <span class="heading-font text-2xl text-gray-800">LUMIÈRE</span>
+            </div>
+            <div class="hidden md:block">
+                <div class="ml-10 flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-amber-700 px-3 py-2 text-sm font-medium">Home</a>
+                    <a href="#about" class="text-gray-700 hover:text-amber-700 px-3 py-2 text-sm font-medium">About</a>
+                    <a href="#collections" class="text-gray-700 hover:text-amber-700 px-3 py-2 text-sm font-medium">Collections</a>
+                    <a href="#featured" class="text-gray-700 hover:text-amber-700 px-3 py-2 text-sm font-medium">Featured</a>
+                    <a href="#craftsmanship" class="text-gray-700 hover:text-amber-700 px-3 py-2 text-sm font-medium">Craftsmanship</a>
+                    <a href="#contact" class="text-gray-700 hover:text-amber-700 px-3 py-2 text-sm font-medium">Contact</a>
+                </div>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-gray-700 focus:outline-none">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+            <a href="#home" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-amber-700">Home</a>
+            <a href="#about" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-amber-700">About</a>
+            <a href="#collections" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-amber-700">Collections</a>
+            <a href="#featured" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-amber-700">Featured</a>
+            <a href="#craftsmanship" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-amber-700">Craftsmanship</a>
+            <a href="#contact" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-amber-700">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero min-h-screen flex items-center justify-center text-center text-white fade-in">
+    <div class="px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <h1 class="heading-font text-4xl md:text-6xl font-bold mb-6">Timeless Elegance, <span class="text-amber-300">Crafted for You</span></h1>
+        <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">Discover our exquisite collection of handcrafted jewelry, where every piece tells a story of heritage and perfection.</p>
+        <a href="#collections" class="inline-block border border-amber-300 text-amber-300 hover:bg-amber-300 hover:text-white px-8 py-3 rounded-sm transition duration-300">View Collections</a>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+        <h2 class="heading-font text-3xl md:text-4xl font-medium gold-accent inline-block">Our Heritage</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="fade-in">
+            <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Jewelry craftsmanship" class="w-full h-auto rounded-sm shadow-lg">
+        </div>
+        <div class="fade-in">
+            <h3 class="heading-font text-2xl md:text-3xl font-medium mb-6">A Legacy of Excellence Since 1892</h3>
+            <p class="text-gray-600 mb-6">Founded in Paris by master jeweler Henri Lumière, our house has been creating exceptional jewelry for over a century. Each piece reflects our commitment to timeless design and uncompromising quality.</p>
+            <p class="text-gray-600 mb-8">Our artisans combine traditional techniques with contemporary innovation, ensuring every creation is as unique as the individual who wears it. We source only the finest gemstones and precious metals, crafting heirlooms that transcend generations.</p>
+            <div class="flex items-center space-x-4">
+                <div class="w-12 h-px bg-amber-700"></div>
+                <span class="text-sm uppercase tracking-wider text-gray-500">Signature Collections</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Collections Section -->
+<section id="collections" class="py-20 bg-white px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="heading-font text-3xl md:text-4xl font-medium gold-accent inline-block">Our Collections</h2>
+            <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Explore our curated selection of jewelry pieces, each embodying the perfect balance of artistry and elegance.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Collection Item 1 -->
+            <div class="jewelry-item group relative overflow-hidden rounded-sm shadow-md bg-white fade-in">
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80" alt="Diamond Ring" class="w-full h-80 object-cover transition duration-500 group-hover:opacity-90">
+                <div class="p-6">
+                    <h3 class="heading-font text-xl font-medium mb-2">Étoile Diamond Rings</h3>
+                    <p class="text-gray-600 text-sm mb-4">A celestial collection featuring brilliant-cut diamonds set in platinum.</p>
+                    <button onclick="openLightbox('ring1')" class="text-amber-700 hover:text-amber-900 text-sm font-medium flex items-center">
+                        View Details <i class="fas fa-chevron-right ml-2 text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Collection Item 2 -->
+            <div class="jewelry-item group relative overflow-hidden rounded-sm shadow-md bg-white fade-in">
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80" alt="Pearl Necklace" class="w-full h-80 object-cover transition duration-500 group-hover:opacity-90">
+                <div class="p-6">
+                    <h3 class="heading-font text-xl font-medium mb-2">Perle de Lune Necklaces</h3>
+                    <p class="text-gray-600 text-sm mb-4">South Sea pearls paired with delicate diamond accents in 18k gold.</p>
+                    <button onclick="openLightbox('necklace1')" class="text-amber-700 hover:text-amber-900 text-sm font-medium flex items-center">
+                        View Details <i class="fas fa-chevron-right ml-2 text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Collection Item 3 -->
+            <div class="jewelry-item group relative overflow-hidden rounded-sm shadow-md bg-white fade-in">
+                <img src="https://images.unsplash.com/photo-1611591437281-4608be122683?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80" alt="Emerald Earrings" class="w-full h-80 object-cover transition duration-500 group-hover:opacity-90">
+                <div class="p-6">
+                    <h3 class="heading-font text-xl font-medium mb-2">Vert Émeraude Earrings</h3>
+                    <p class="text-gray-600 text-sm mb-4">Colombian emeralds surrounded by pavé diamonds in yellow gold.</p>
+                    <button onclick="openLightbox('earrings1')" class="text-amber-700 hover:text-amber-900 text-sm font-medium flex items-center">
+                        View Details <i class="fas fa-chevron-right ml-2 text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Collection Item 4 -->
+            <div class="jewelry-item group relative overflow-hidden rounded-sm shadow-md bg-white fade-in">
+                <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Diamond Bracelet" class="w-full h-80 object-cover transition duration-500 group-hover:opacity-90">
+                <div class="p-6">
+                    <h3 class="heading-font text-xl font-medium mb-2">Lien d'Or Bracelets</h3>
+                    <p class="text-gray-600 text-sm mb-4">Interlocking diamond motifs in white gold, symbolizing eternal connection.</p>
+                    <button onclick="openLightbox('bracelet1')" class="text-amber-700 hover:text-amber-900 text-sm font-medium flex items-center">
+                        View Details <i class="fas fa-chevron-right ml-2 text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Collection Item 5 -->
+            <div class="jewelry-item group relative overflow-hidden rounded-sm shadow-md bg-white fade-in">
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Sapphire Ring" class="w-full h-80 object-cover transition duration-500 group-hover:opacity-90">
+                <div class="p-6">
+                    <h3 class="heading-font text-xl font-medium mb-2">Bleu Royal Sapphires</h3>
+                    <p class="text-gray-600 text-sm mb-4">Kashmir sapphires set with diamond halos in platinum settings.</p>
+                    <button onclick="openLightbox('ring2')" class="text-amber-700 hover:text-amber-900 text-sm font-medium flex items-center">
+                        View Details <i class="fas fa-chevron-right ml-2 text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Collection Item 6 -->
+            <div class="jewelry-item group relative overflow-hidden rounded-sm shadow-md bg-white fade-in">
+                <img src="https://images.unsplash.com/photo-1611591437281-4608be122683?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80" alt="Tennis Bracelet" class="w-full h-80 object-cover transition duration-500 group-hover:opacity-90">
+                <div class="p-6">
+                    <h3 class="heading-font text-xl font-medium mb-2">Lumière Tennis Bracelets</h3>
+                    <p class="text-gray-600 text-sm mb-4">A continuous line of perfectly matched diamonds in a classic design.</p>
+                    <button onclick="openLightbox('bracelet2')" class="text-amber-700 hover:text-amber-900 text-sm font-medium flex items-center">
+                        View Details <i class="fas fa-chevron-right ml-2 text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Collection -->
+<section id="featured" class="py-32 parallax bg-fixed" style="background-image: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80')">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="heading-font text-3xl md:text-4xl font-medium gold-accent inline-block">Featured Collection</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="fade-in">
+                <h3 class="heading-font text-2xl md:text-3xl font-medium mb-6">L'Éternité High Jewelry</h3>
+                <p class="text-gray-600 mb-6">Our most exclusive collection represents the pinnacle of jewelry artistry. Each piece is a unique creation, featuring rare gemstones of exceptional quality and innovative designs that push the boundaries of craftsmanship.</p>
+                <p class="text-gray-600 mb-8">The L'Éternité collection is limited to just 25 pieces annually, ensuring the utmost exclusivity. Our master jewelers spend hundreds of hours perfecting each creation, resulting in wearable works of art.</p>
+                <a href="#contact" class="inline-block border border-amber-700 text-amber-700 hover:bg-amber-700 hover:text-white px-6 py-2 rounded-sm transition duration-300">Request Private Viewing</a>
+            </div>
+            <div class="grid grid-cols-2 gap-4 fade-in">
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Featured jewelry 1" class="w-full h-64 object-cover rounded-sm shadow">
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80" alt="Featured jewelry 2" class="w-full h-64 object-cover rounded-sm shadow">
+                <img src="https://images.unsplash.com/photo-1611591437281-4608be122683?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80" alt="Featured jewelry 3" class="w-full h-64 object-cover rounded-sm shadow">
+                <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Featured jewelry 4" class="w-full h-64 object-cover rounded-sm shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Craftsmanship Section -->
+<section id="craftsmanship" class="py-20 bg-gray-50 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="heading-font text-3xl md:text-4xl font-medium gold-accent inline-block">The Art of Craftsmanship</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-sm shadow-sm fade-in">
+                <div class="text-amber-700 text-4xl mb-4">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <h3 class="heading-font text-xl font-medium mb-4">Gemstone Selection</h3>
+                <p class="text-gray-600">We travel the world to source only the most exceptional gemstones, evaluating each for color, clarity, cut, and carat weight. Our gemologists personally inspect every stone to ensure it meets our exacting standards.</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-sm shadow-sm fade-in">
+                <div class="text-amber-700 text-4xl mb-4">
+                    <i class="fas fa-hammer"></i>
+                </div>
+                <h3 class="heading-font text-xl font-medium mb-4">Hand Fabrication</h3>
+                <p class="text-gray-600">Each piece begins as a hand-drawn design before being brought to life by our master jewelers. Using techniques passed down through generations, they sculpt, set, and polish every detail to perfection.</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-sm shadow-sm fade-in">
+                <div class="text-amber-700 text-4xl mb-4">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h3 class="heading-font text-xl font-medium mb-4">Quality Assurance</h3>
+                <p class="text-gray-600">Before leaving our atelier, every creation undergoes rigorous inspection. We examine each setting, clasp, and detail to ensure longevity and comfort, guaranteeing heirloom-quality jewelry.</p>
+            </div>
+        </div>
+
+        <div class="mt-16 text-center">
+            <a href="#contact" class="inline-block border border-amber-700 text-amber-700 hover:bg-amber-700 hover:text-white px-6 py-2 rounded-sm transition duration-300">Learn About Our Process</a>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-20 bg-white px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="heading-font text-3xl md:text-4xl font-medium gold-accent inline-block">Client Experiences</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="border border-gray-100 p-8 rounded-sm fade-in">
+                <div class="flex items-center mb-4">
+                    <div class="text-amber-500 mr-2">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <p class="text-gray-600 italic mb-6">"The attention to detail in my Lumière engagement ring is breathtaking. It's been five years, and I still receive compliments daily."</p>
+                <div class="flex items-center">
+                    <div class="ml-4">
+                        <h4 class="heading-font font-medium">Sophie Laurent</h4>
+                        <p class="text-gray-500 text-sm">Paris, France</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-gray-100 p-8 rounded-sm fade-in">
+                <div class="flex items-center mb-4">
+                    <div class="text-amber-500 mr-2">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <p class="text-gray-600 italic mb-6">"I've collected jewelry for thirty years, and my Lumière sapphire necklace is the crown jewel of my collection. The craftsmanship is unparalleled."</p>
+                <div class="flex items-center">
+                    <div class="ml-4">
+                        <h4 class="heading-font font-medium">James Vanderbilt</h4>
+                        <p class="text-gray-500 text-sm">New York, USA</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-gray-100 p-8 rounded-sm fade-in">
+                <div class="flex items-center mb-4">
+                    <div class="text-amber-500 mr-2">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <p class="text-gray-600 italic mb-6">"The bespoke service at Lumière made creating our anniversary bands an unforgettable experience. The result was beyond our expectations."</p>
+                <div class="flex items-center">
+                    <div class="ml-4">
+                        <h4 class="heading-font font-medium">The Al-Farsi Family</h4>
+                        <p class="text-gray-500 text-sm">Dubai, UAE</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-20 bg-gray-900 text-white px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="heading-font text-3xl md:text-4xl font-medium gold-accent inline-block">Visit Our Atelier</h2>
+            <p class="mt-4 text-gray-300 max-w-2xl mx-auto">We invite you to experience Lumière jewelry in person at our flagship locations worldwide.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12">
+            <div class="fade-in">
+                <h3 class="heading-font text-2xl font-medium mb-6">Paris Flagship</h3>
+                <p class="text-gray-300 mb-6">18 Place Vendôme<br>75001 Paris, France</p>
+                <p class="text-gray-300 mb-6">Monday to Saturday: 10AM - 7PM<br>Sunday: By appointment only</p>
+                <p class="text-gray-300 mb-8">+33 1 40 20 52 52<br>paris@lumiere-jewelry.com</p>
+
+                <h3 class="heading-font text-2xl font-medium mb-6 mt-12">New York Salon</h3>
+                <p class="text-gray-300 mb-6">730 Fifth Avenue<br>New York, NY 10019, USA</p>
+                <p class="text-gray-300 mb-6">Monday to Saturday: 10AM - 6PM<br>Sunday: Closed</p>
+                <p class="text-gray-300">+1 212 759 5600<br>newyork@lumiere-jewelry.com</p>
+            </div>
+
+            <div class="fade-in">
+                <form class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-300 mb-1">Name</label>
+                        <input type="text" id="name" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-sm focus:outline-none focus:ring-1 focus:ring-amber-500">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-300 mb-1">Email</label>
+                        <input type="email" id="email" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-sm focus:outline-none focus:ring-1 focus:ring-amber-500">
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-300 mb-1">Phone</label>
+                        <input type="tel" id="phone" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-sm focus:outline-none focus:ring-1 focus:ring-amber-500">
+                    </div>
+                    <div>
+                        <label for="interest" class="block text-sm font-medium text-gray-300 mb-1">Collection of Interest</label>
+                        <select id="interest" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-sm focus:outline-none focus:ring-1 focus:ring-amber-500">
+                            <option>Étoile Diamond Rings</option>
+                            <option>Perle de Lune Necklaces</option>
+                            <option>Vert Émeraude Earrings</option>
+                            <option>Lien d'Or Bracelets</option>
+                            <option>Bleu Royal Sapphires</option>
+                            <option>L'Éternité High Jewelry</option>
+                            <option>Bespoke Consultation</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-300 mb-1">Message</label>
+                        <textarea id="message" rows="4" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-sm focus:outline-none focus:ring-1 focus:ring-amber-500"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-amber-700 hover:bg-amber-800 text-white py-3 rounded-sm transition duration-300">Request Appointment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-950 text-gray-400 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-4 gap-8 mb-8">
+            <div>
+                <h4 class="heading-font text-white text-lg font-medium mb-4">LUMIÈRE</h4>
+                <p class="text-sm">Timeless jewelry crafted with passion and precision since 1892.</p>
+            </div>
+            <div>
+                <h4 class="heading-font text-white text-lg font-medium mb-4">Explore</h4>
+                <ul class="space-y-2">
+                    <li><a href="#home" class="text-sm hover:text-amber-500 transition">Home</a></li>
+                    <li><a href="#about" class="text-sm hover:text-amber-500 transition">Our Heritage</a></li>
+                    <li><a href="#collections" class="text-sm hover:text-amber-500 transition">Collections</a></li>
+                    <li><a href="#craftsmanship" class="text-sm hover:text-amber-500 transition">Craftsmanship</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="heading-font text-white text-lg font-medium mb-4">Services</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-sm hover:text-amber-500 transition">Bespoke Design</a></li>
+                    <li><a href="#" class="text-sm hover:text-amber-500 transition">Jewelry Care</a></li>
+                    <li><a href="#" class="text-sm hover:text-amber-500 transition">Gemstone Sourcing</a></li>
+                    <li><a href="#" class="text-sm hover:text-amber-500 transition">Appraisal Services</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="heading-font text-white text-lg font-medium mb-4">Connect</h4>
+                <div class="flex space-x-4 mb-4">
+                    <a href="#" class="text-gray-400 hover:text-amber-500 transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-amber-500 transition"><i class="fab fa-pinterest"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-amber-500 transition"><i class="fab fa-facebook-f"></i></a>
+                </div>
+                <p class="text-sm">Subscribe to our newsletter for exclusive updates and events.</p>
+            </div>
+        </div>
+        <div class="pt-8 border-t border-gray-800 text-sm text-center">
+            <p>&copy; 2023 Lumière Jewelry. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox">
+    <span class="close" onclick="closeLightbox()">&times;</span>
+    <div class="lightbox-content">
+        <img id="lightbox-image" src="" alt="" style="width:100%">
+        <div id="lightbox-caption" class="text-white text-center mt-4"></div>
+    </div>
+</div>
+
+<script>
+    // Mobile menu toggle
+    document.getElementById('menu-toggle').addEventListener('click', function() {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+        link.addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+        });
+    });
+
+    // Lightbox functionality
+    function openLightbox(item) {
+        document.getElementById('lightbox').style.display = "block";
+
+        // In a real implementation, you would have actual images and descriptions
+        // This is just a placeholder demonstration
+        let imageSrc, captionText;
+
+        switch(item) {
+            case 'ring1':
+                imageSrc = 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80';
+                captionText = 'Étoile Diamond Ring - 2.5ct center stone with 0.75ct pavé diamonds in platinum setting.';
+                break;
+            case 'necklace1':
+                imageSrc = 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80';
+                captionText = 'Perle de Lune Necklace - 12mm South Sea pearl with diamond accents in 18k gold.';
+                break;
+            case 'earrings1':
+                imageSrc = 'https://images.unsplash.com/photo-1611591437281-4608be122683?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80';
+                captionText = 'Vert Émeraude Earrings - 1.2ct Colombian emeralds with 0.5ct diamond halos in yellow gold.';
+                break;
+            case 'bracelet1':
+                imageSrc = 'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80';
+                captionText = 'Lien d\'Or Bracelet - Interlocking diamond motifs totaling 3.2ct in white gold.';
+                break;
+            case 'ring2':
+                imageSrc = 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80';
+                captionText = 'Bleu Royal Sapphire Ring - 3.5ct Kashmir sapphire with diamond halo in platinum.';
+                break;
+            case 'bracelet2':
+                imageSrc = 'https://images.unsplash.com/photo-1611591437281-4608be122683?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80';
+                captionText = 'Lumière Tennis Bracelet - 8.5ct of perfectly matched diamonds in platinum setting.';
+                break;
+            default:
+                imageSrc = 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1587&q=80';
+                captionText = 'Exquisite jewelry piece from Lumière Collections.';
+        }
+
+        document.getElementById('lightbox-image').src = imageSrc;
+        document.getElementById('lightbox-caption').innerHTML = captionText;
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').style.display = "none";
+    }
+
+    // Close lightbox when clicking outside the image
+    window.onclick = function(event) {
+        if (event.target == document.getElementById('lightbox')) {
+            closeLightbox();
+        }
+    }
+
+    // Animation on scroll
+    document.addEventListener('DOMContentLoaded', function() {
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const fadeInObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeElements.forEach(element => {
+            element.style.opacity = 0;
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            fadeInObserver.observe(element);
+        });
+    });
+</script>
+</body>
+</html>
